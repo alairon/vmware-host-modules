@@ -47,8 +47,11 @@
 #define LOG(level, args)
 #endif
 
+/* For Kernel >=6.11 and Redhat 9(Backported Kernel) MAX is defined minmax.h */
 #ifndef MAX
-#define MAX(_a, _b)   (((_a) > (_b)) ? (_a) : (_b))
+#  if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,0) || defined(RHEL_GE_90)
+#     define MAX(_a, _b)   (((_a) > (_b)) ? (_a) : (_b))
+#  endif
 #endif
 
 /*

@@ -93,8 +93,11 @@
 #define ARRAYSIZE(a) (sizeof (a) / sizeof *(a))
 #endif
 
+/* For Kernel >=6.11 and Redhat 9(Backported Kernel) MIN is defined minmax.h */
 #ifndef MIN
-#define MIN(_a, _b)   (((_a) < (_b)) ? (_a) : (_b))
+#  if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,0) || defined(RHEL_GE_90)
+#     define MIN(_a, _b)   (((_a) > (_b)) ? (_a) : (_b))
+#  endif
 #endif
 
 /* The Solaris 9 cross-compiler complains about these not being used */
@@ -106,8 +109,11 @@ Min(int a, int b)
 }
 #endif
 
+/* For Kernel >=6.11 and Redhat 9(Backported Kernel) MAX is defined minmax.h */
 #ifndef MAX
-#define MAX(_a, _b)   (((_a) > (_b)) ? (_a) : (_b))
+#  if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,0) || defined(RHEL_GE_90)
+#     define MAX(_a, _b)   (((_a) > (_b)) ? (_a) : (_b))
+#  endif
 #endif
 
 #ifndef sun

@@ -150,4 +150,10 @@
 #   endif
 #endif
 
+#if defined(RHEL_RELEASE_CODE) && defined(RHEL_RELEASE_VERSION) //Used to check for backported minmax.h on RHEL9+
+#  if RHEL_RELEASE_CODE >= RHEL_RELEASE_VERSION(9, 0)
+#    define RHEL_GE_90 1
+#  endif
+#endif
+
 #endif /* __COMPAT_VERSION_H__ */
